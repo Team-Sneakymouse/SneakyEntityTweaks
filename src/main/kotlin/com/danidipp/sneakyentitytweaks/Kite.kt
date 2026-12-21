@@ -81,6 +81,8 @@ class Kite(config: ConfigurationSection?) : Listener {
         hook.isInvisible = true
 
         val allay = player.world.spawnEntity(hook.location, EntityType.ALLAY) as Allay
+        // Never saved: a restart mid-flight would otherwise leave it floating with nothing to remove it.
+        allay.isPersistent = false
         val velocity = hook.velocity
         val verticalRatio = abs(velocity.y) / velocity.length() // 0 to 1
         val verticalScale = 1.0 - (0.75 * verticalRatio) // 0.25 to 1
